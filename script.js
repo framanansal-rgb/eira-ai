@@ -42,9 +42,13 @@ function eiraBrain(message) {
         return "Halo! Senang bertemu denganmu. Ada yang bisa EIRA bantu?";
     }
 
-    if (text.includes("nama kamu")) {
-        return "Nama saya EIRA, Personal AI Assistant.";
-    }
+    if (
+    text.includes("nama kamu") ||
+    text.includes("namamu") ||
+    text.includes("siapa nama")
+) {
+    return "Nama saya EIRA, Personal AI Assistant. Senang berkenalan denganmu!";
+}
 
     if (text.includes("apa kabar")) {
         return "Saya siap membantu! Bagaimana kabarmu hari ini?";
