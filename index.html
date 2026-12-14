@@ -3,25 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>EIRA AI - Personal Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>EIRA AI</h1>
-    <p>Your Personal AI Assistant</p>
+    <main class="container">
 
-    <div>
-        <h2>Welcome Back!</h2>
-        <p>Saya EIRA. Ada yang bisa saya bantu hari ini?</p>
-    </div>
+        <h1 class="logo">EIRA</h1>
 
-    <input
-        type="text"
-        placeholder="Ketik pesan untuk EIRA..."
-    >
+        <p class="subtitle">PERSONAL AI ASSISTANT</p>
 
-    <button>Kirim</button>
+        <div class="circle">
+            <span>✦</span>
+        </div>
+
+        <p class="message">
+            Selamat datang! Saya EIRA.
+            Ada yang bisa saya bantu hari ini?
+        </p>
+
+        <div id="chatBox"></div>
+
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Ketik pesan untuk EIRA..."
+        >
+
+        <button onclick="sendMessage()">
+            KIRIM
+        </button>
+
+    </main>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
