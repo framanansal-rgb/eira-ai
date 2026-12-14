@@ -1,39 +1,101 @@
-// EIRA AI - Personal Assistant
+// EIRA AI - BRAIN VERSION 2
 
-console.log("EIRA AI berhasil diaktifkan!");
+const input = document.getElementById("userInput");
+const chat = document.getElementById("chatBox");
 
-function greetUser() {
-    const hour = new Date().getHours();
+// Memuat riwayat percakapan
+let history = JSON.parse(
+    localStorage.getItem("eiraHistory") || "[]"
+);
 
-    if (hour < 11) {
-        return "Selamat pagi!";
-    } else if (hour < 15) {
-        return "Selamat siang!";
-    } else if (hour < 18) {
-        return "Selamat sore!";
-    } else {
-        return "Selamat malam!";
+function showMessage(sender, message) {
+    const p = document.createElement("p");
+
+    p.textContent = sender + ": " + message;
+
+    chat.appendChild(p);
+}
+
+function getTime() {
+    return new Date().toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+function getDate() {
+    return new Date().toLocaleDateString("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+}
+
+function eiraBrain(message) {
+
+    const text = message.toLowerCase();
+
+    if (text.includes("halo") ||
+        text.includes("hai") ||
+        text.includes("hello")) {
+        return "Halo! Senang bertemu denganmu. Ada yang bisa EIRA bantu?";
     }
+
+    if (text.includes("nama kamu")) {
+        return "Nama saya EIRA, Personal AI Assistant.";
+    }
+
+    if (text.includes("apa kabar")) {
+        return "Saya siap membantu! Bagaimana kabarmu hari ini?";
+    }
+
+    if (text.includes("jam berapa")) {
+        return "Sekarang pukul " + getTime();
+    }
+
+    if (text.includes("tanggal berapa")) {
+        return "Hari ini " + getDate();
+    }
+
+    if (text.includes("terima kasih")) {
+        return "Sama-sama! Senang bisa membantu.";
+    }
+
+    if (text.includes("siapa pembuatmu")) {
+        return "Saya dikembangkan oleh Efraim.";
+    }
+
+    return "Menarik! Ceritakan lebih banyak supaya EIRA bisa memahami maksudmu.";
 }
 
 function sendMessage() {
-    const input = document.getElementById("userInput");
-    const chat = document.getElementById("chatBox");
 
     const message = input.value.trim();
 
-    if (message === "") return;
+    if (!message) return;
 
-    const userMessage = document.createElement("p");
-    userMessage.textContent = "Kamu: " + message;
+    showMessage("Kamu", message);
 
-    chat.appendChild(userMessage);
+    const reply = eiraBrain(message);
 
-    const aiMessage = document.createElement("p");
-    aiMessage.textContent =
-        "EIRA: Halo! Saya menerima pesanmu. Otak AI sedang dipersiapkan.";
+    showMessage("EIRA", reply);
 
-    chat.appendChild(aiMessage);
+    history.push({
+        user: message,
+        eira: reply
+    });
+
+    localStorage.setItem(
+        "eiraHistory",
+        JSON.stringify(history)
+    );
 
     input.value = "";
 }
+
+input.addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
